@@ -1,5 +1,8 @@
 # a2a-demo — A live A2A protocol demo for a multi-agent systems class
 
+> Built for an **AI Agents course** — a live, in-class walkthrough of the A2A
+> protocol for a multi-agent systems module.
+
 A 10–15 minute classroom demo of the [A2A protocol](https://a2a-protocol.org/)
 using the official `a2a-sdk`. Two independent agents talk over HTTP/JSON-RPC:
 

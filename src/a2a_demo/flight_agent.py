@@ -95,8 +95,19 @@ def _summarize(origin: str, destination: str, flights: list[dict]) -> str:
 
 class FlightAgentExecutor(AgentExecutor):
     async def execute(self, context: RequestContext, event_queue: EventQueue) -> None:
+        # ──────────────────────────────────────────────────────────────────
+        # ▶ AGENT LOGIC LIVES HERE ◀
+        # This is the ONE seam to change if you want to wrap a different agent
+        # (an LLM call, a real flight API, another A2A agent, a tool chain…).
+        # Read the request from `context`, produce a result, and emit it as
+        # the artifact below. Everything outside this method is A2A protocol
+        # scaffolding (Agent Card, routes, task plumbing) and stays as-is.
+        # ──────────────────────────────────────────────────────────────────
         user_text = context.get_user_input() or ""
+
+        # --- replace this block with your agent's actual work ---
         (origin, destination), flights = mock_data.lookup(*_extract_route(user_text))
+        # --- end agent work ---
 
         # Must enqueue a Task event BEFORE any TaskStatusUpdateEvent — otherwise
         # the framework raises InvalidAgentResponseError. TaskUpdater.submit()
